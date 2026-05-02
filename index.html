@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14-Day Story Launch — Swipe File</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #060606;
+  --dark: #0E0E0E;
+  --surface: #141414;
+  --surface2: #1A1A1A;
+  --gold: #B8972E;
+  --gold-light: #D4AF5A;
+  --gold-dim: rgba(184,151,46,0.12);
+  --gold-border: rgba(184,151,46,0.28);
+  --white: #F5F0E8;
+  --muted: #6A6060;
+  --cinzel: 'Cinzel', serif;
+  --corm: 'Cormorant Garamond', serif;
+  --inter: 'Inter', sans-serif;
+
+  /* Phase colours — gold spectrum */
+  --p1: #7B6520;
+  --p1-bg: rgba(123,101,32,0.1);
+  --p2: #4A7B3F;
+  --p2-bg: rgba(74,123,63,0.1);
+  --p3: #4A5E7B;
+  --p3-bg: rgba(74,94,123,0.1);
+  --p4: #7B3220;
+  --p4-bg: rgba(123,50,32,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--inter);
+  background: var(--black);
+  color: var(--white);
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* ── HEADER ─────────────────────────────────── */
+.sw-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--gold-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sw-title {
+  font-family: var(--cinzel);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.sw-sub {
+  font-family: var(--corm);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── PHASE NAV ─────────────────────────────── */
+.phase-nav {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--gold-border);
+  flex-wrap: wrap;
+}
+
+.phase-btn {
+  padding: 6px 14px;
+  font-family: var(--cinzel);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--gold-border);
+  background: var(--surface);
+  color: var(--muted);
+  transition: all .18s;
+}
+
+.phase-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+.phase-btn.active[data-phase="1"] { background: var(--p1-bg); border-color: var(--p1); color: #C4A84A; }
+.phase-btn.active[data-phase="2"] { background: var(--p2-bg); border-color: var(--p2); color: #7FC472; }
+.phase-btn.active[data-phase="3"] { background: var(--p3-bg); border-color: var(--p3); color: #7FA0C4; }
+.phase-btn.active[data-phase="4"] { background: var(--p4-bg); border-color: var(--p4); color: #C47A6A; }
+
+/* ── PHASE VIEW ─────────────────────────────── */
+.phase-view { display: none; padding: 14px 16px; }
+.phase-view.active { display: block; }
+
+.phase-header {
+  padding: 10px 14px;
+  border-left: 2px solid;
+  margin-bottom: 12px;
+}
+
+.phase-title {
+  font-family: var(--cinzel);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.phase-sub {
+  font-family: var(--corm);
+  font-style: italic;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+/* ── DAY NAV ─────────────────────────────────── */
+.day-nav {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.day-btn {
+  min-width: 52px;
+  height: 28px;
+  font-family: var(--cinzel);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  border: 1px solid var(--gold-border);
+  background: var(--surface);
+  color: var(--muted);
+  transition: all .15s;
+  text-transform: uppercase;
+  padding: 0 8px;
+}
+
+.day-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+[data-phase="1"] .day-btn.active-day { background: var(--p1-bg); border-color: var(--p1); color: #C4A84A; }
+[data-phase="2"] .day-btn.active-day { background: var(--p2-bg); border-color: var(--p2); color: #7FC472; }
+[data-phase="3"] .day-btn.active-day { background: var(--p3-bg); border-color: var(--p3); color: #7FA0C4; }
+[data-phase="4"] .day-btn.active-day { background: var(--p4-bg); border-color: var(--p4); color: #C47A6A; }
+
+/* ── DAY VIEW ─────────────────────────────────── */
+.day-view { display: none; }
+.day-view.active-day { display: block; }
+
+/* ── DAY CARD ─────────────────────────────────── */
+.day-card {
+  border: 1px solid var(--gold-border);
+  overflow: hidden;
+}
+
+.day-card-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--gold-border);
+  background: var(--surface);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.day-title {
+  font-family: var(--cinzel);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+
+.day-goal {
+  font-family: var(--corm);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+  width: 100%;
+}
+
+.trigger-pill {
+  font-family: var(--cinzel);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── DAY BODY ─────────────────────────────────── */
+.day-body {
+  padding: 14px;
+  background: var(--dark);
+}
+
+.stories-lbl {
+  font-family: var(--cinzel);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+
+/* ── STORY ROW ─────────────────────────────────── */
+.story-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.s-num {
+  min-width: 28px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cinzel);
+  font-size: 9px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding: 0 4px;
+  letter-spacing: 0.06em;
+}
+
+.s-content { flex: 1; }
+
+.s-type {
+  font-family: var(--inter);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  line-height: 1.35;
+}
+
+.s-body {
+  font-family: var(--corm);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.i-badge {
+  font-family: var(--cinzel);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid;
+}
+
+/* ── DIVIDER & RULES ──────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--gold-border);
+  margin: 10px 0;
+}
+
+.rule-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.r-diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin-top: 5px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.r-text {
+  font-family: var(--corm);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* ── FOOTER ─────────────────────────────────────── */
+.day-card-footer {
+  padding: 8px 14px;
+  border-top: 1px solid var(--gold-border);
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-hint {
+  font-family: var(--cinzel);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-arrows { display: flex; gap: 6px; }
+
+.nav-arr {
+  padding: 5px 12px;
+  font-family: var(--cinzel);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--gold-border);
+  background: var(--dark);
+  color: var(--gold-light);
+  transition: all .15s;
+}
+
+.nav-arr:hover { background: var(--gold-dim); border-color: var(--gold); }
+</style>
+
+<!-- HEADER -->
+<div class="sw-header">
+  <div>
+    <div class="sw-title">14-Day Story Launch — Swipe File</div>
+    <div class="sw-sub">Navigate by phase and day · all copy is a template — fill in the brackets</div>
+  </div>
+</div>
+
+<!-- PHASE NAV -->
+<div class="phase-nav">
+  <button class="phase-btn active" data-phase="1" onclick="showPhase(1)">Phase 1 — Warm Up · Days 1–3</button>
+  <button class="phase-btn" data-phase="2" onclick="showPhase(2)">Phase 2 — Value · Days 4–7</button>
+  <button class="phase-btn" data-phase="3" onclick="showPhase(3)">Phase 3 — Transition · Days 8–9</button>
+  <button class="phase-btn" data-phase="4" onclick="showPhase(4)">Phase 4 — Open Cart · Days 10–14</button>
+</div>
+
+<!-- ══════════ PHASE 1 ══════════ -->
+<div id="phase-1" class="phase-view active" data-phase="1">
+  <div class="phase-header" style="border-color:var(--p1);background:var(--p1-bg);">
+    <div class="phase-title" style="color:#C4A84A;">Phase 1 — Warm Up</div>
+    <div class="phase-sub" style="color:#C4A84A;">Build curiosity · collect intel · make them feel seen · zero selling</div>
+  </div>
+  <div class="day-nav">
+    <button class="day-btn active-day" data-day="1" onclick="showDay(1,1)">Day 1</button>
+    <button class="day-btn" data-day="2" onclick="showDay(1,2)">Day 2</button>
+    <button class="day-btn" data-day="3" onclick="showDay(1,3)">Day 3</button>
+  </div>
+
+  <!-- DAY 1 -->
+  <div id="p1d1" class="day-view active-day">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">The survey — "something's been on my mind"</div><div class="day-goal">Plant the seed · activate curiosity · collect objections for Days 10–14</div></div>
+        <div class="trigger-pill" style="border-color:var(--p1);color:#C4A84A;">Curiosity</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">1</div><div class="s-content"><div class="s-type">Hook — pattern interrupt</div><div class="s-body">"I need to be honest about something I've been sitting with." Calm, personal, slightly mysterious. No selling. Opens a loop immediately.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">2</div><div class="s-content"><div class="s-type">Mirror their reality</div><div class="s-body">"I've been talking to a lot of [audience]. Dedicated ones. They do everything right. And they're still stuck." Describe them so precisely they think you're talking about them personally.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">3</div><div class="s-content"><div class="s-type">Voice their pain in their exact words</div><div class="s-body">"Here's what I keep hearing: '[quote 1].' '[quote 2].' '[quote 3].' Does any of that sound familiar?" Use their language — not polished marketing copy.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">4</div><div class="s-content"><div class="s-type">Poll <span class="i-badge" style="border-color:var(--p1);color:#C4A84A;">Interactive</span></div><div class="s-body">"Quick question — be honest: [Yes/No about their core struggle]." Binary, low friction, high response rate.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">5</div><div class="s-content"><div class="s-type">Reframe — it's not their fault</div><div class="s-body">"The problem almost never lives where you think it does. It's not [surface cause]. It's something more specific — and more fixable."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">6</div><div class="s-content"><div class="s-type">Tease something coming</div><div class="s-body">"I've been working on something I haven't shared publicly yet. Built around one idea: [counterintuitive promise]." Plant the seed. Don't explain. Leave them curious.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">7</div><div class="s-content"><div class="s-type">Question sticker — collect intel <span class="i-badge" style="border-color:var(--p1);color:#C4A84A;">Interactive</span></div><div class="s-body">"What's your biggest struggle with [topic] right now? Be specific — I read every reply." This is your copy research for Days 10–14. Save every answer.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">8</div><div class="s-content"><div class="s-type">Quiz — engage logic <span class="i-badge" style="border-color:var(--p1);color:#C4A84A;">Interactive</span></div><div class="s-body">"True or False: [common belief you're about to challenge]. Answer below — I'll reveal what actually happens tomorrow."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">9</div><div class="s-content"><div class="s-type">Credibility seed</div><div class="s-body">"I've spent [time] studying why [dedicated people] stay stuck. The answer surprised me. It changed how I [work/coach]. I'm about to share all of it."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">10</div><div class="s-content"><div class="s-type">Tomorrow hook</div><div class="s-body">"What's coming will make you rethink everything you've been told about [topic]. Tomorrow I start pulling back the curtain."</div></div></div>
+        <div class="divider"></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">Zero selling today. Pure curiosity and community building only.</div></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">Save every reply from story 7 — this is your objection research for the entire launch.</div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 1 of 3</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(1,2)">Day 2 →</button></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div id="p1d2" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">Validation + first value bomb</div><div class="day-goal">Mirror replies · deliver one sharp insight · deepen curiosity · build trust</div></div>
+        <div class="trigger-pill" style="border-color:var(--p1);color:#C4A84A;">Reciprocity</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">1</div><div class="s-content"><div class="s-type">Mirror — repost their replies</div><div class="s-body">"Yesterday I asked one question. The responses stopped me cold." Show 3–4 blurred/anonymised DM screenshots. Volume of response = social proof before you've sold anything.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">2</div><div class="s-content"><div class="s-type">Validate — they're not alone</div><div class="s-body">"You're not alone. Not even close. These aren't beginners. These are dedicated, consistent [audience type]. And yet — something feels off."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">3</div><div class="s-content"><div class="s-type">The hidden reason — counterintuitive insight</div><div class="s-body">"Here's what nobody tells you: [counterintuitive truth]. Most people think [common belief]. But the real issue is [underlying mechanism]. This is why [frustrating symptom] keeps happening."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">4–5</div><div class="s-content"><div class="s-type">Explain the mechanism — 2 slides</div><div class="s-body">Slide 4: "Think of it like [relatable analogy]. You're [doing equivalent of wrong thing] when you need to [right approach]." Slide 5: "And here's how that plays out in real [training/habit/relationships]: [specific example from their daily life]."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">6</div><div class="s-content"><div class="s-type">Poll — test the insight <span class="i-badge" style="border-color:var(--p1);color:#C4A84A;">Interactive</span></div><div class="s-body">"Does this match what you've been experiencing? [Yes, exactly / Not sure yet]." Converts passive viewers to active participants.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">7</div><div class="s-content"><div class="s-type">Your own story — before</div><div class="s-body">"I used to [do the wrong thing] too. For [time]. Until [turning point]. I'm not telling you what to do in theory — I'm telling you what actually worked."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">8</div><div class="s-content"><div class="s-type">Tease what you built</div><div class="s-body">"I've turned everything I've learned into a system. Not just [surface level fix] — a complete approach to [root cause solution]. I'm going to walk you through it this week."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">9</div><div class="s-content"><div class="s-type">Question sticker — dig deeper <span class="i-badge" style="border-color:var(--p1);color:#C4A84A;">Interactive</span></div><div class="s-body">"What have you already tried? What worked for a bit but didn't last?" More objection research for Day 12.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">10</div><div class="s-content"><div class="s-type">Hook for tomorrow</div><div class="s-body">"Tomorrow I'm going to show you the exact [framework/system/method] behind this. The part most [coaches/experts/advice] completely skip."</div></div></div>
+        <div class="divider"></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">The counterintuitive insight in story 3 is the most important moment of your entire warm-up. If this doesn't land, go back and sharpen it before posting.</div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 2 of 3</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(1,1)">← Day 1</button><button class="nav-arr" onclick="showDay(1,3)">Day 3 →</button></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div id="p1d3" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">The reveal + "something is coming"</div><div class="day-goal">Deliver framework · seed the product · create anticipation · collect email / DM intent</div></div>
+        <div class="trigger-pill" style="border-color:var(--p1);color:#C4A84A;">Anticipation</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">1</div><div class="s-content"><div class="s-type">Answer yesterday's quiz</div><div class="s-body">"Yesterday I asked [True/False question]. The answer is [reveal]. Here's why that matters for you right now."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">2–5</div><div class="s-content"><div class="s-type">Framework reveal — one principle per slide</div><div class="s-body">4 slides, 4 principles. Each slide: "[Principle name]: [One sentence explanation]. [Why it changes everything]." Simple, visual, shareable. Make them feel like they're getting the good stuff for free.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">6</div><div class="s-content"><div class="s-type">The gap — what's still missing</div><div class="s-body">"Knowing this is one thing. Applying it consistently — that's where most people get stuck. Because knowing isn't the same as doing. And doing alone isn't the same as doing it right."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">7</div><div class="s-content"><div class="s-type">The announcement — something is coming</div><div class="s-body">"So I built something. The most comprehensive [topic] system I've ever put together. Everything I've shared this week — plus the parts I've never shared publicly. It opens [day/date]."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">8</div><div class="s-content"><div class="s-type">For who — qualify the audience</div><div class="s-body">"This is for [specific audience description]. If you're [qualifying condition], this was built for you. If you're [disqualifying condition], this isn't the right fit — and I'll tell you what is."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">9</div><div class="s-content"><div class="s-type">Intent collector <span class="i-badge" style="border-color:var(--p1);color:#C4A84A;">Interactive</span></div><div class="s-body">Poll: "Are you interested in hearing more when it opens? [Yes — let me know / Not this time]." DM everyone who says yes on Day 10. This is your warm list.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p1-bg);color:#C4A84A;">10</div><div class="s-content"><div class="s-type">Bridge to Phase 2</div><div class="s-body">"This week I'm going to share [number] things that changed how I think about [topic]. No selling. Just the most useful content I've put on here. Watch this space."</div></div></div>
+        <div class="divider"></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">Story 9 is your most important action today — DM everyone who votes Yes on Day 10. These are your highest-intent buyers.</div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 3 of 3</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(1,2)">← Day 2</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PHASE 2 ══════════ -->
+<div id="phase-2" class="phase-view" data-phase="2">
+  <div class="phase-header" style="border-color:var(--p2);background:var(--p2-bg);">
+    <div class="phase-title" style="color:#7FC472;">Phase 2 — Value Delivery</div>
+    <div class="phase-sub" style="color:#7FC472;">Build authority · deepen trust · plant product seeds · no selling yet</div>
+  </div>
+  <div class="day-nav">
+    <button class="day-btn active-day" data-day="4" onclick="showDay(2,4)">Day 4</button>
+    <button class="day-btn" data-day="5" onclick="showDay(2,5)">Day 5</button>
+    <button class="day-btn" data-day="6" onclick="showDay(2,6)">Day 6</button>
+    <button class="day-btn" data-day="7" onclick="showDay(2,7)">Day 7</button>
+  </div>
+
+  <div id="p2d4" class="day-view active-day">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">Deep dive — the root cause, explained</div><div class="day-goal">Deliver your best free insight · build authority · seed why the product is different</div></div>
+        <div class="trigger-pill" style="border-color:var(--p2);color:#7FC472;">Authority</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">1</div><div class="s-content"><div class="s-type">Recap + promise</div><div class="s-body">"This week I'm going deep on [topic]. Today: the actual root cause of why [problem] keeps happening — and why it's not what most people think."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">2–4</div><div class="s-content"><div class="s-type">The mechanism — 3 slides, plain language</div><div class="s-body">Slide 2: What most people try (and why it only works short-term). Slide 3: Why the root cause is actually [mechanism]. Slide 4: The compounding effect — why ignoring this means the same problem keeps returning.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">5</div><div class="s-content"><div class="s-type">Real example — your own story</div><div class="s-body">"When I finally understood this, [specific thing changed]. Not because I worked harder — because I stopped fighting the wrong thing."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">6–7</div><div class="s-content"><div class="s-type">The fix — actionable, not vague</div><div class="s-body">Slide 6: "Here's the shift: instead of [wrong approach], you focus on [right approach]." Slide 7: "Practically, that means [3 concrete actions]. Not a revolution. A redirect."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">8</div><div class="s-content"><div class="s-type">Poll — did this land? <span class="i-badge" style="border-color:var(--p2);color:#7FC472;">Interactive</span></div><div class="s-body">"Has anyone else been approaching [topic] this way and not seeing results? [Yes — this is me / No — different problem]." Validates, segments, builds connection.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">9</div><div class="s-content"><div class="s-type">Seed the product — gently</div><div class="s-body">"This is one piece of what I've built into [Programme Name]. But the full system goes much deeper — because knowing isn't enough. You need the structure to apply it consistently."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">10</div><div class="s-content"><div class="s-type">Hook for tomorrow</div><div class="s-body">"Tomorrow I'm sharing [specific thing] — something I've never broken down publicly. The piece most people skip that determines whether any of this actually sticks."</div></div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 4 of 4</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(2,5)">Day 5 →</button></div></div>
+    </div>
+  </div>
+
+  <div id="p2d5" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">The common mistake — name what they're doing wrong</div><div class="day-goal">Challenge existing beliefs · deepen authority · create urgency to change approach</div></div>
+        <div class="trigger-pill" style="border-color:var(--p2);color:#7FC472;">Disruption</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">1</div><div class="s-content"><div class="s-type">Open with a bold claim</div><div class="s-body">"Most [audience] are making a mistake that's costing them [result]. And most of them don't even know they're doing it. I'm going to name it today."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">2–4</div><div class="s-content"><div class="s-type">The mistake — 3 slides</div><div class="s-body">Slide 2: Name the mistake clearly. "The mistake is [behaviour/belief]." Slide 3: Why it makes sense — "It's understandable. You were told [why they believe this]." Slide 4: Why it backfires — "But here's what actually happens: [mechanism of failure]."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">5</div><div class="s-content"><div class="s-type">Are you doing it? — pattern recognition</div><div class="s-body">"Signs you might be caught in this: [Sign 1]. [Sign 2]. [Sign 3]. If any of those land — this is for you."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">6</div><div class="s-content"><div class="s-type">The alternative — one clear principle</div><div class="s-body">"The shift is this: [one clear principle]. It sounds simple. It isn't easy. But it's the difference between [bad outcome] and [good outcome]."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">7</div><div class="s-content"><div class="s-type">Quiz — self-assessment <span class="i-badge" style="border-color:var(--p2);color:#7FC472;">Interactive</span></div><div class="s-body">"Quick: in your [topic area], which describes you better? [Option A — wrong approach] / [Option B — right approach]." Watch the results — they'll tell you which objection to prioritise on Day 12.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">8–9</div><div class="s-content"><div class="s-type">How to fix it — practical steps</div><div class="s-body">Slide 8: "Here's what to do instead: [Step 1]. [Step 2]. Start with just [Step 1] this week." Slide 9: "The result, when you do: [specific, believable outcome]. Not overnight. But within [realistic timeframe]."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">10</div><div class="s-content"><div class="s-type">Tease tomorrow</div><div class="s-body">"Tomorrow I'm sharing a story that made me rethink everything about [topic]. Someone who was doing all the right things — and still couldn't break through. Until one thing changed."</div></div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 5 of 4</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(2,4)">← Day 4</button><button class="nav-arr" onclick="showDay(2,6)">Day 6 →</button></div></div>
+    </div>
+  </div>
+
+  <div id="p2d6" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">The transformation story — proof without selling</div><div class="day-goal">Social proof · emotional resonance · show what's possible · build belief in the approach</div></div>
+        <div class="trigger-pill" style="border-color:var(--p2);color:#7FC472;">Social Proof</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">1</div><div class="s-content"><div class="s-type">Set up the story</div><div class="s-body">"I want to tell you about [person/yourself]. [Age]. [Situation]. Doing everything right on paper. And still stuck." Establish the "before" in one slide — make it relatable, not dramatic.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">2–3</div><div class="s-content"><div class="s-type">The before — 2 slides of real struggle</div><div class="s-body">Slide 2: "They had tried: [Attempt 1]. [Attempt 2]. [Attempt 3]. None of it held." Slide 3: "The worst part? They were starting to think the problem was them. That they just weren't built for [desired outcome]."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">4</div><div class="s-content"><div class="s-type">The turning point</div><div class="s-body">"Then one thing changed. Not [the thing they expected]. Something different: [the actual shift — connect to your mechanism from Day 4]."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">5–6</div><div class="s-content"><div class="s-type">The process — how it actually happened</div><div class="s-body">Slide 5: "Week 1: [specific observation or change]. Week 2–3: [compounding effect]. Week 4: [milestone]." Slide 6: "It wasn't magic. It was just finally doing the right thing — specifically."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">7</div><div class="s-content"><div class="s-type">The result — specific, believable</div><div class="s-body">"After [timeframe]: [specific result 1]. [Specific result 2]. And maybe more importantly — [emotional outcome]. '[Direct quote if available].' That's the kind of change I'm talking about."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">8</div><div class="s-content"><div class="s-type">The bridge — this could be you</div><div class="s-body">"The thing is — they weren't special. They didn't have more time, more discipline, or more talent than you. They just had a better approach."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">9</div><div class="s-content"><div class="s-type">Poll — resonance check <span class="i-badge" style="border-color:var(--p2);color:#7FC472;">Interactive</span></div><div class="s-body">"Does this story sound familiar? [Yes — I feel this / Getting there]." High responders are your DM list for Day 10.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">10</div><div class="s-content"><div class="s-type">Product tease — doors open soon</div><div class="s-body">"The approach I just described? That's exactly what [Programme Name] is built around. Doors open in [X] days. Tomorrow I'll tell you exactly what's inside."</div></div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 6 of 4</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(2,5)">← Day 5</button><button class="nav-arr" onclick="showDay(2,7)">Day 7 →</button></div></div>
+    </div>
+  </div>
+
+  <div id="p2d7" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">The preview — "here's what's inside"</div><div class="day-goal">Product reveal without price · create desire · handle first objections · build final anticipation</div></div>
+        <div class="trigger-pill" style="border-color:var(--p2);color:#7FC472;">Desire</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">1</div><div class="s-content"><div class="s-type">The announcement — it opens tomorrow</div><div class="s-body">"Tomorrow [Programme Name] opens. Before I show you the price — I want to show you what you're actually getting. Because the price is going to make more sense after you see this."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">2–5</div><div class="s-content"><div class="s-type">Core deliverables — one per slide</div><div class="s-body">One deliverable per story. "[Deliverable Name]: [What it is]. [What it produces]. [Connect back to Day 4/5 content]." Not a features list — a transformation walkthrough.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">6</div><div class="s-content"><div class="s-type">The bonus stack</div><div class="s-body">"On top of that: [Bonus 1] — [what it solves]. [Bonus 2] — [what it solves]. [Bonus 3] — only for the first [number] who join tomorrow. After that it's gone."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">7</div><div class="s-content"><div class="s-type">Who it's for — clear filter</div><div class="s-body">"This is for the [audience member] who's been doing [effort] and still not getting [result]. Who's tried [previous solutions]. Who knows the problem is real but can't figure out why nothing's fixing it."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">8</div><div class="s-content"><div class="s-type">First objection — handle it now</div><div class="s-body">"I know what some of you are thinking: '[Most common objection].' Here's the truth: [Direct, honest answer]. This isn't about [what they fear]. It's about [reframe]."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">9</div><div class="s-content"><div class="s-type">Intent poll <span class="i-badge" style="border-color:var(--p2);color:#7FC472;">Interactive</span></div><div class="s-body">"Are you planning to join when it opens tomorrow? [Yes — I'm in / Still deciding / Just watching]." DM everyone who says Yes or Still deciding tonight.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p2-bg);color:#7FC472;">10</div><div class="s-content"><div class="s-type">The close — see you tomorrow</div><div class="s-body">"Tomorrow morning. Link goes live in my bio. Limited spots. No pressure — but if this is what you've been looking for, you'll know. See you then."</div></div></div>
+        <div class="divider"></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">DM everyone from story 9 tonight — even just a "letting you know it opens tomorrow" message. Personalised outreach from warm intent converts at 3–5x cold bio-click traffic.</div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 7 of 4</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(2,6)">← Day 6</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PHASE 3 ══════════ -->
+<div id="phase-3" class="phase-view" data-phase="3">
+  <div class="phase-header" style="border-color:var(--p3);background:var(--p3-bg);">
+    <div class="phase-title" style="color:#7FA0C4;">Phase 3 — Transition</div>
+    <div class="phase-sub" style="color:#7FA0C4;">Bridge value to offer · build urgency · qualify the buyer · final credibility push</div>
+  </div>
+  <div class="day-nav">
+    <button class="day-btn active-day" data-day="8" onclick="showDay(3,8)">Day 8</button>
+    <button class="day-btn" data-day="9" onclick="showDay(3,9)">Day 9</button>
+  </div>
+
+  <div id="p3d8" class="day-view active-day">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">The deeper why — your origin story</div><div class="day-goal">Build personal connection · share the real motivation · deepen trust before the ask</div></div>
+        <div class="trigger-pill" style="border-color:var(--p3);color:#7FA0C4;">Connection</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">8–10 stories</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">1</div><div class="s-content"><div class="s-type">Personal — why you built this</div><div class="s-body">"I want to tell you why I actually built [Programme Name]. Not the marketing version. The real one." Creates intimacy and trust at the exact moment you need it most.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">2–4</div><div class="s-content"><div class="s-type">Your before story — 3 slides</div><div class="s-body">Slide 2: "I was [their situation]. Doing [their effort]. For [timeframe]." Slide 3: "The moment I realised something was fundamentally wrong: [specific moment]." Slide 4: "What I learned — and why nobody was teaching it."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">5–6</div><div class="s-content"><div class="s-type">The shift — what changed everything</div><div class="s-body">Slide 5: "When I finally [made the change]: [what happened]. Not slowly. [Timeframe]." Slide 6: "That's when I knew I had to teach this. Because if I was doing it wrong after [experience level] — most people are too."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">7</div><div class="s-content"><div class="s-type">The mission — why it matters</div><div class="s-body">"[Programme Name] isn't just a [product category]. It's the system I wish I had [timeframe] ago. Built for the [audience description] who's been doing everything right and still not getting the result they deserve."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">8</div><div class="s-content"><div class="s-type">The promise — what you guarantee</div><div class="s-body">"If you do the work inside [Programme Name] — here's exactly what I promise you'll have by the end: [Specific outcome 1]. [Specific outcome 2]. [Specific outcome 3]. Not maybe. Not possibly. That's the standard I hold myself to."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">9–10</div><div class="s-content"><div class="s-type">Bridge to tomorrow</div><div class="s-body">Slide 9: "Tomorrow is the last day of content before the cart opens. I'm going to give you the clearest picture yet of what's inside." Slide 10: Question sticker: "What's the one thing you most want to change about your [topic area] in the next 90 days?" More personalisation ammo for Day 10–14.</div></div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 8 of 2</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(3,9)">Day 9 →</button></div></div>
+    </div>
+  </div>
+
+  <div id="p3d9" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">Final value bomb — "my best free content"</div><div class="day-goal">Deliver most actionable content yet · create reciprocity · frame product as "more of this" · ready the buyer</div></div>
+        <div class="trigger-pill" style="border-color:var(--p3);color:#7FA0C4;">Reciprocity</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">1</div><div class="s-content"><div class="s-type">Open with a promise</div><div class="s-body">"Today I'm going to share the most actionable thing I've ever put on my stories. If you only watch one thing I share this week — make it today." Sets expectation. Increases watch-through rate.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">2–7</div><div class="s-content"><div class="s-type">Your best framework — step by step</div><div class="s-body">6 slides, one step per slide. "[Step name]: [What to do]. [Why it works]. [What happens if you skip it]." This should be genuinely useful — the kind of content people screenshot and save. The more value here, the stronger the reciprocity effect on Day 10.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">8</div><div class="s-content"><div class="s-type">The bridge — product as continuation</div><div class="s-body">"What I just walked you through is the foundation. [Programme Name] takes you all the way through — with structure, accountability, and support at every step. Tomorrow the doors open."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">9</div><div class="s-content"><div class="s-type">Scarcity plant — honest</div><div class="s-body">"I'm limiting [Programme Name] to [number] people this round. I do [personal deliverable] for every person. That takes time — and I won't compromise on it. When spots are gone, they're gone."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p3-bg);color:#7FA0C4;">10</div><div class="s-content"><div class="s-type">Final countdown</div><div class="s-body">"Tomorrow. Link goes live in my bio. [Price]. [Number] spots. Doors close [date]. If you've been watching this week and something clicked — that feeling is information. See you tomorrow."</div></div></div>
+        <div class="divider"></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">Go back to your Day 3 intent list tonight. DM every person who said "Yes" — "Tomorrow's the day. Wanted to give you the heads up before anyone else."</div></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">The framework in slides 2–7 should be your best free content. Holding back here hurts launch conversion, not help it.</div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 9 of 2</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(3,8)">← Day 8</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PHASE 4 ══════════ -->
+<div id="phase-4" class="phase-view" data-phase="4">
+  <div class="phase-header" style="border-color:var(--p4);background:var(--p4-bg);">
+    <div class="phase-title" style="color:#C47A6A;">Phase 4 — Open Cart</div>
+    <div class="phase-sub" style="color:#C47A6A;">Full offer reveal · convert desire to action · handle objections · create real urgency · close with integrity</div>
+  </div>
+  <div class="day-nav">
+    <button class="day-btn active-day" data-day="10" onclick="showDay(4,10)">Day 10</button>
+    <button class="day-btn" data-day="11" onclick="showDay(4,11)">Day 11</button>
+    <button class="day-btn" data-day="12" onclick="showDay(4,12)">Day 12</button>
+    <button class="day-btn" data-day="13" onclick="showDay(4,13)">Day 13</button>
+    <button class="day-btn" data-day="14" onclick="showDay(4,14)">Day 14</button>
+  </div>
+
+  <div id="p4d10" class="day-view active-day">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">Launch day — the doors are open</div><div class="day-goal">Full offer reveal · value stack · first CTA · early joiner social proof · real scarcity</div></div>
+        <div class="trigger-pill" style="border-color:var(--p4);color:#C47A6A;">Desire + Urgency</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">1</div><div class="s-content"><div class="s-type">The payoff — narrative continuity</div><div class="s-body">"[Number] days ago I asked you to trust the process. Today I'm delivering on that promise. [Programme Name] is officially open." Short. Direct. Feels earned by everything before it.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">2</div><div class="s-content"><div class="s-type">Link is live — first CTA</div><div class="s-body">"The link is live in my bio right now. Go check it before you read another word. But first — let me show you exactly what you're getting." Creates urgency before the full reveal.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">3–5</div><div class="s-content"><div class="s-type">Walk the core deliverables — one per story</div><div class="s-body">One deliverable per story. "[Deliverable Name] — [what it is in one sentence]. [What it does for them]. [Connect to a belief from Phase 2]." Three stories, three deliverables, each earning its place.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">6</div><div class="s-content"><div class="s-type">Bonuses — all three fast</div><div class="s-body">"BONUS 1: [Name] — for [specific objection it solves]. BONUS 2: [Name] — for [objection]. BONUS 3: [Name] — [only for first X enrollments today]." Stack them fast. Each bonus solves a real objection.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">7</div><div class="s-content"><div class="s-type">Value stack + price reveal</div><div class="s-body">"Total value: $[anchor]. You're not paying that. Not even close. Head to the link in my bio to see the actual investment." Don't say price in stories — make them click. One more micro-commitment.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">8</div><div class="s-content"><div class="s-type">Early social proof — first joiners</div><div class="s-body">"People are already inside." Screenshot of first enrollment or welcome DM. "[Person description] just joined. They've been dealing with [problem] for [time]. They said: '[quote].' That's exactly who this is for."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">9</div><div class="s-content"><div class="s-type">Real scarcity — explain honestly</div><div class="s-body">"[Number] spot cap. I do [personal deliverable] for every single [client]. That takes real time. When spots are gone, cart closes. Open for 5 days — closes [date]." Add countdown sticker.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">10</div><div class="s-content"><div class="s-type">Question sticker + CTA <span class="i-badge" style="border-color:var(--p4);color:#C47A6A;">Interactive</span></div><div class="s-body">"Questions? Drop them here — I'll answer in a FAQ story tomorrow." Question sticker. Then: "Link in bio. 5 days. Your [desired outcome] is one decision away."</div></div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 10 of 5</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(4,11)">Day 11 →</button></div></div>
+    </div>
+  </div>
+
+  <div id="p4d11" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">Social proof + momentum — "the family is growing"</div><div class="day-goal">FOMO through new joiners · spotlight one key feature · 4 days left reminder</div></div>
+        <div class="trigger-pill" style="border-color:var(--p4);color:#C47A6A;">Social Proof + FOMO</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">1–2</div><div class="s-content"><div class="s-type">Momentum — new joiners overnight</div><div class="s-body">"[Number] people joined [Programme Name] in the last 48 hours. People who've been stuck for years. Finally doing something about it. This is what I hoped for when I built this."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">3</div><div class="s-content"><div class="s-type">What they all had in common</div><div class="s-body">"Every single person who joined made the same decision: stop accepting [the cycle] as normal. Start fixing the actual problem."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">4–6</div><div class="s-content"><div class="s-type">Feature spotlight — one deliverable in depth</div><div class="s-body">Pick the deliverable that most directly kills the top objection. 3 stories: what it is → how it works → what it produces. Connect each back to something from Phase 2. "Remember when I said [belief]? This is where we go deep on that."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">7</div><div class="s-content"><div class="s-type">Testimonial — same quote, new framing</div><div class="s-body">Use your strongest testimonial again with different framing. "Not from [wrong approach]. From [right approach]. That's what this is about."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">8</div><div class="s-content"><div class="s-type">ICP mirror — "this sounds like me"</div><div class="s-body">"If you've been watching this and thinking 'this sounds like me' — it probably is. The [audience] who [does the hard thing], follows the plan, and still can't figure out why results aren't coming. That's exactly who this was built for."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">9</div><div class="s-content"><div class="s-type">4 days left — matter of fact</div><div class="s-body">"Cart closes in 4 days. [Number] spots per [period]. Not for marketing reasons. Because every [client] gets my [personal deliverable]. When spots are gone — gone." Add countdown sticker.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">10</div><div class="s-content"><div class="s-type">Reframe inaction</div><div class="s-body">"If you're still thinking about it — what's the actual reason you're waiting? [More of wrong approach] won't fix [the mechanics]. You already know that. Link in bio."</div></div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 11 of 5</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(4,10)">← Day 10</button><button class="nav-arr" onclick="showDay(4,12)">Day 12 →</button></div></div>
+    </div>
+  </div>
+
+  <div id="p4d12" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">Questions + objections — clear every last barrier</div><div class="day-goal">Full FAQ from real questions · full testimonial arc · cost of staying stuck · 3 days left</div></div>
+        <div class="trigger-pill" style="border-color:var(--p4);color:#C47A6A;">Trust removal</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">1</div><div class="s-content"><div class="s-type">Set the tone — real answers</div><div class="s-body">"You've been asking good questions. They deserve real answers — not a sales pitch. So today I'm clearing everything up. No fluff. Straight answers."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">2–6</div><div class="s-content"><div class="s-type">5 objections — one per story, from Day 10 sticker</div><div class="s-body">Use real questions from your Day 10 question sticker. One objection per story: "[Their words]" → "[Direct honest answer]." Sequence: (1) Is this just [generic version]? (2) How do I know this is my problem? (3) I've tried this before. (4) I don't have time. (5) What if it doesn't work? → guarantee.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">7–8</div><div class="s-content"><div class="s-type">Full testimonial journey — 2 slides</div><div class="s-body">Story 7: their before + what they tried + what was missing. Story 8: the moment it clicked + specific result + their quote. "They didn't need [more effort]. They needed [the right thing]. That's the shift."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">9</div><div class="s-content"><div class="s-type">Cost of staying stuck — the hidden tax</div><div class="s-body">"Think about what [the problem cycle] actually costs. [Cost 1]. [Cost 2]. [Cost 3]. That's the '[problem] tax' you keep paying without fixing the root cause. [Programme Name] costs less than one [problem cycle]. And it's designed so you don't have another one."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">10</div><div class="s-content"><div class="s-type">3 days left + direct reply offer</div><div class="s-body">"3 days left. [X] of [Y] spots still available. [Fast-action bonus] still available for first [number] who enroll. May be gone by tomorrow. Link in bio. Any final questions — reply here."</div></div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 12 of 5</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(4,11)">← Day 11</button><button class="nav-arr" onclick="showDay(4,13)">Day 13 →</button></div></div>
+    </div>
+  </div>
+
+  <div id="p4d13" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">24-hour warning — calm, direct, inevitable</div><div class="day-goal">Cost of inaction · hard scarcity · guarantee restate · final decision moment</div></div>
+        <div class="trigger-pill" style="border-color:var(--p4);color:#C47A6A;">Urgency + FOMO</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories max</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">1–2</div><div class="s-content"><div class="s-type">This is it — facts not panic</div><div class="s-body">"This is it. 24 hours left. I'm not going to flood you with panic. But here's what disappears tomorrow:" List 3 things: [fast-action bonus], [current price], [this month's spots]. One thing per line.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">3–4</div><div class="s-content"><div class="s-type">Cost of inaction — not neutral to wait</div><div class="s-body">"It's not neutral to wait. Every [week/month] you spend [doing the thing with the problem] is another [period] reinforcing the exact habits [costing you]. Not because you're lazy. Because you haven't fixed the root cause yet."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">5–6</div><div class="s-content"><div class="s-type">Client story — done accepting the cycle</div><div class="s-body">"[Time] of the same [problem]. Tried [what audience has tried]. [One thing changed]. Within [timeframe]: [specific result]. They didn't wait for the right time. They decided they were done accepting [the cycle] as normal."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">7</div><div class="s-content"><div class="s-type">This is for you / not for you checklist</div><div class="s-body">Two-panel. "This IS for you if: + [qualifying condition 1] + [condition 2] + [condition 3]." "This is NOT for you if: — [disqualifying condition 1] — [condition 2]." Clinical and honest. Analytical buyers trust checklists.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">8</div><div class="s-content"><div class="s-type">Guarantee — zero financial risk</div><div class="s-body">"The last objection I always hear: 'What if it doesn't work?' Complete your first [X] days. Apply the core principles. If you don't feel [specific outcome] — I refund every dollar. Plus [additional element]. You have zero financial risk. The only risk is doing nothing."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">9</div><div class="s-content"><div class="s-type">24 hours — countdown sticker</div><div class="s-body">"24 hours." Countdown sticker centered. "Link is in my bio. Spots are almost gone. This is your moment. Not next month. Now." Nothing else on this slide.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">10</div><div class="s-content"><div class="s-type">Personal — direct to the fence-sitter</div><div class="s-body">"I know you've been watching these stories. I know something clicked. The only thing standing between you and [result] is one decision. Your [effort] has always been there. This is the [system] that finally makes it work."</div></div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 13 of 5</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(4,12)">← Day 12</button><button class="nav-arr" onclick="showDay(4,14)">Day 14 →</button></div></div>
+    </div>
+  </div>
+
+  <div id="p4d14" class="day-view">
+    <div class="day-card">
+      <div class="day-card-header">
+        <div><div class="day-title">Cart closes today — post across the day in 4 blocks</div><div class="day-goal">Maximum urgency · final conversion · honour the close · celebrate joiners · leave door open</div></div>
+        <div class="trigger-pill" style="border-color:var(--p4);color:#C47A6A;">Urgency + Closure</div>
+      </div>
+      <div class="day-body">
+        <div class="stories-lbl">10 stories across 4 time blocks — post throughout the day</div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">1–2</div><div class="s-content"><div class="s-type">Morning — hard open</div><div class="s-body">"Today is the last day. After midnight, [Programme Name] closes. No extensions. No exceptions." Then: "The [people] who joined this week are already inside. You still have a few hours. Link in bio."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">3</div><div class="s-content"><div class="s-type">Morning — what disappears tonight</div><div class="s-body">"When the cart closes tonight: [fast-action bonus] — gone. [Current price] — gone. [This month's spots] — gone. [Specific onboarding element] — gone. Not a marketing tactic. How I protect quality."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">4</div><div class="s-content"><div class="s-type">Midday — personal story + emotional</div><div class="s-body">"I built this because I was [the audience]. Disciplined. Consistent. Completely stuck. Not because I wasn't working hard enough — but because no one ever showed me how [the system] was actually supposed to work. That's what [Programme Name] is."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">5</div><div class="s-content"><div class="s-type">Midday — the feeling you want for them</div><div class="s-body">"I genuinely want this for you. Not the programme — the feeling. The first [session] where it clicks. Where the effort drops and the [result] stays. Where you finish and think: 'That's what [this thing] is supposed to feel like.'"</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">6–7</div><div class="s-content"><div class="s-type">Afternoon — final 2 objections</div><div class="s-body">Address 2 remaining objections from your Day 10 question sticker. Quick: "[Objection] → [Direct answer]." Then guarantee restate: "And if it still doesn't work: [guarantee]. You have nothing to lose. Literally."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">8</div><div class="s-content"><div class="s-type">Evening — "don't be this person"</div><div class="s-body">"Don't be the [audience member] who watched this whole launch, knows this is exactly what they need, and talks themselves out of it at the last second. That person goes back to the same [approach]. Same [problem]. Same [frustration]. You already know this."</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">9</div><div class="s-content"><div class="s-type">1 hour left — final countdown</div><div class="s-body">"ONE HOUR LEFT. Cart closes at midnight. [Specific things] — gone after tonight. If you're in, now is the moment." Countdown sticker. Link in bio. Nothing else on this slide.</div></div></div>
+        <div class="story-row"><div class="s-num" style="background:var(--p4-bg);color:#C47A6A;">10</div><div class="s-content"><div class="s-type">After midnight — 3 closing slides</div><div class="s-body">(1) "CART IS NOW CLOSED. Thank you to every [person] who trusted me and took the step." (2) "To everyone who joined: you made the right call. See you on the inside." (3) "To everyone who didn't: no judgment. The next opening will be announced here first. The [result] you're looking for is real. And it's waiting for you."</div></div></div>
+        <div class="divider"></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">Honour every deadline. If you extend it, every future deadline becomes meaningless.</div></div>
+        <div class="rule-row"><div class="r-diamond"></div><div class="r-text">The closing message to non-buyers is as important as the launch — they're your next cohort.</div></div>
+      </div>
+      <div class="day-card-footer"><span class="nav-hint">Day 14 of 5</span><div class="nav-arrows"><button class="nav-arr" onclick="showDay(4,13)">← Day 13</button></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const phaseMap = {
+  1: { days: [1,2,3], prefix: 'p1' },
+  2: { days: [4,5,6,7], prefix: 'p2' },
+  3: { days: [8,9], prefix: 'p3' },
+  4: { days: [10,11,12,13,14], prefix: 'p4' }
+};
+
+let currentPhase = 1;
+
+function showPhase(p) {
+  document.querySelectorAll('.phase-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('phase-' + p).classList.add('active');
+  document.querySelector('.phase-btn[data-phase="' + p + '"]').classList.add('active');
+  currentPhase = p;
+  showDay(p, phaseMap[p].days[0]);
+}
+
+function showDay(phase, day) {
+  const pv = document.getElementById('phase-' + phase);
+  if (!pv) return;
+  pv.querySelectorAll('.day-view').forEach(v => v.classList.remove('active-day'));
+  pv.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active-day'));
+  const dv = document.getElementById('p' + phase + 'd' + day);
+  if (dv) dv.classList.add('active-day');
+  const db = pv.querySelector('.day-btn[data-day="' + day + '"]');
+  if (db) db.classList.add('active-day');
+}
+</script>
